@@ -42,6 +42,7 @@ print(client.roles())        # every role
 
 New fields the API adds later appear in the dicts without a package update.
 
+
 ## Errors
 
 All exceptions derive from `MarketplaceError` (which has `.status`).
