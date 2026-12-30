@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-agents-marketplace"
+dynamic = ["version"]
+description = "Python client for the AI Agents Marketplace API: search AI agents, list categories and roles."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "TrillionAgent" }]
+keywords = ["ai-agents", "ai", "agents", "marketplace", "directory", "search", "api-client", "rapidapi"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = []   # standard library only, on purpose: nothing to keep in step
+
+[project.urls]
+Homepage = "https://trillionagent.com/"
+Documentation = "https://ai-agents-marketplace.readme.io/docs/getting-started"
+Repository = "https://github.com/trillionagent/ai-agents-marketplace-python"
+Issues = "https://github.com/trillionagent/ai-agents-marketplace-python/issues"
+"n8n integration" = "https://n8n.io/integrations/ai-agents-marketplace/"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "build", "twine"]
+
+[tool.hatch.version]
+path = "src/ai_agents_marketplace/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_agents_marketplace"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["contract: compares the client with the live OpenAPI definition (needs network; skips if unreachable)"]
